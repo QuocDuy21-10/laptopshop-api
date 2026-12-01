@@ -12,6 +12,7 @@ const schema = z
     JWT_ACCESS_TTL: z.string().default("15m"),
     REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(7),
     COOKIE_DOMAIN: z.preprocess(emptyToUndefined, z.string().optional()),
+    API_PROXY_SECRET: z.preprocess(emptyToUndefined, z.string().min(32).optional()),
     REDIS_URL: z.string().min(1).default("redis://localhost:6379"),
     PRICE_ALERT_INTERVAL_MS: z.coerce.number().int().min(1_000).max(3_600_000).default(300_000),
     PRICE_ALERT_PRODUCT_BATCH_SIZE: z.coerce.number().int().min(1).max(500).default(100),
