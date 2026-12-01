@@ -14,6 +14,7 @@ import { registerHealthRoutes } from "routes/health";
 import { discardFailedUpload } from "middlewares/multer";
 import { registerMediaRoutes } from "routes/media-images";
 import { applySecurity } from "middlewares/security";
+import { trustedClientIp } from "middlewares/client-ip";
 import { createLimiters } from "middlewares/rate-limit";
 import { configureMediaStorage } from "lib/storage/media-images";
 import type { ObjectStorage } from "lib/storage/object-storage";
@@ -54,6 +55,7 @@ export const createApp = (deps: AppDeps = {}): Express => {
   const app = express();
 
   app.set("trust proxy", 1);
+  app.use(trustedClientIp(env.API_PROXY_SECRET));
   app.use(pinoHttp({ logger, autoLogging: { ignore: (req) => req.url === "/healthz" } }));
   applySecurity(app);
   app.use(cors({ origin: env.CORS_ORIGINS, credentials: true }));
